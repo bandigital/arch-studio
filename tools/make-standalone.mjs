@@ -17,11 +17,11 @@ const js = (await esbuild.build({
 const css = readFileSync(resolve(root, 'src/style.css'), 'utf8');
 const glb = readFileSync(resolve(root, 'public/house.glb')).toString('base64');
 
-let html = readFileSync(resolve(root, 'index.html'), 'utf8');
+let html = readFileSync(resolve(root, 'app.html'), 'utf8');
 html = html
   .replace('<link rel="stylesheet" href="/src/style.css" />', `<style>\n${css}\n</style>`)
   .replace('<script type="module" src="/src/main.js"></script>', () =>
     `<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@${THREE}/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@${THREE}/examples/jsm/"}}</script>\n` +
     `<script>window.__HOUSE_GLB__="data:model/gltf-binary;base64,${glb}";</script>\n<script type="module">\n${js.replace(/<\/script/gi, '<\\/script')}\n</script>`);
-writeFileSync(resolve(root, 'standalone.html'), html);
-console.log('standalone.html', (html.length / 1024).toFixed(0), 'KB');
+writeFileSync(resolve(root, 'index.html'), html);
+console.log('index.html', (html.length / 1024).toFixed(0), 'KB');
