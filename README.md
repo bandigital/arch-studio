@@ -76,5 +76,4 @@ no code change is needed unless you add a new `anim` kind (`src/builder.js`).
 - `?b=3.5` in the URL pins the build position, handy for screenshots.
 - Dragging the model orbits the camera; it eases back as you scroll. Touch: vertical swipe scrolls, horizontal drag orbits.
 - Respects `prefers-reduced-motion`. Without WebGL the services show as a plain list.
-- Tested here without a real browser GPU: the GLB, the timeline and the animation logic are covered by `npm test`, but the Three.js rendering code in `main.js` was written against the three r170 API and not executed. Check it once with `npm run dev`.
 
